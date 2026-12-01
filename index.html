@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alev Atak</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-G0CWW0EGVC"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-G0CWW0EGVC');
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #eef2f7;
+            --surface: #ffffff;
+            --sidebar-bg: #e4ebf3;
+            --text: #1c222c;
+            --muted: #596273;
+            --line: #dde4ec;
+            --accent: #1d3557;
+            --accent-soft: #2a4a73;
+            --c-green: #2f7d5b;
+            --c-indigo: #4f51b3;
+            --c-sky: #2b7fa8;
+            --c-amber: #b06f12;
+            --c-slate: #5f6b78;
+            --c-gold: #8f7117;
+            --c-purple: #7a4bb0;
+        }
+        /* Light is the default; dark applies only when the visitor chooses it. */
+        :root[data-theme="dark"] {
+            --bg: #10141c;
+            --surface: #1a2130;
+            --sidebar-bg: #141a26;
+            --text: #e7ebf2;
+            --muted: #9aa3b4;
+            --line: #2a3242;
+            --accent: #8fb6e0;
+            --accent-soft: #a6c6e8;
+            --c-green: #5bbd8e;
+            --c-indigo: #9497e6;
+            --c-sky: #6fb8d8;
+            --c-amber: #e0a94a;
+            --c-slate: #9aa6b3;
+            --c-gold: #d8b85a;
+            --c-purple: #c29be8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .layout {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 0;
+            align-items: start;
+        }
+
+        /* ---------- Sidebar ---------- */
+        .sidebar {
+            position: sticky;
+            top: 0;
+            align-self: start;
+            height: 100vh;
+            overflow-y: auto;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--line);
+            padding: 48px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .photo {
+            width: 150px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid var(--line);
+            filter: grayscale(12%);
+        }
+
+        .name {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 500;
+            font-size: 2rem;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+        }
+
+        .role {
+            font-size: 0.95rem;
+            color: var(--text);
+            margin-top: -10px;
+        }
+
+        .affil {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        .side-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin-top: 4px;
+            border-top: 1px solid var(--line);
+            padding-top: 18px;
+        }
+        .side-nav a {
+            color: var(--muted);
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 5px 0;
+            border-left: 2px solid transparent;
+            padding-left: 12px;
+            margin-left: -14px;
+            transition: color .15s, border-color .15s;
+        }
+        .side-nav a:hover { text-decoration: none; color: var(--accent); }
+        .side-nav a.active { color: var(--accent); border-left-color: var(--accent); }
+
+        .side-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 14px;
+            font-size: 0.82rem;
+            border-top: 1px solid var(--line);
+            padding-top: 18px;
+        }
+
+        .side-contact {
+            font-size: 0.82rem;
+            color: var(--muted);
+            border-top: 1px solid var(--line);
+            padding-top: 18px;
+        }
+
+        .theme-toggle {
+            margin-top: auto;
+            align-self: flex-start;
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+        .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+
+        /* ---------- Main ---------- */
+        main {
+            padding: 56px 56px 80px;
+            background: var(--bg);
+            min-height: 100vh;
+        }
+
+        section { margin-bottom: 52px; scroll-margin-top: 24px; }
+
+        .eyebrow {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .about p { margin-bottom: 14px; max-width: 64ch; color: var(--text); }
+        .about p:last-child { margin-bottom: 0; }
+
+        h2.sec {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 500;
+            font-size: 1.6rem;
+            letter-spacing: -0.01em;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .interests { display: grid; gap: 6px; }
+        .interests p { font-size: 0.95rem; }
+        .interests .k { color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.75rem; font-weight: 600; }
+
+        .core-label { font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; color: var(--accent); font-weight: 600; margin-bottom: 16px; }
+        .pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .pillar { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 12px; padding: 16px 16px 18px; transition: transform .15s ease, box-shadow .15s ease; }
+        .pillar:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+        .pillar h4 { font-family: 'Newsreader', serif; font-weight: 500; font-size: 1.1rem; color: var(--accent); margin: 0 0 6px; }
+        .pillar p { font-size: .85rem; color: var(--muted); margin: 0 0 12px; line-height: 1.5; }
+        .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .chip { font-size: .7rem; font-weight: 500; color: var(--accent); border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 3px 9px; }
+        .research-foot { margin-top: 16px; font-family: 'Newsreader', serif; font-style: italic; color: var(--muted); font-size: .92rem; }
+        @media (max-width: 680px) { .pillar-grid { grid-template-columns: 1fr; } }
+
+        .group-label {
+            font-family: 'Newsreader', Georgia, serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--accent);
+            margin: 30px 0 14px;
+        }
+        .group-label:first-of-type { margin-top: 8px; }
+
+        /* ---------- Publication card ---------- */
+        .pub {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+        .pub:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+
+        .pub-title {
+            font-family: 'Newsreader', Georgia, serif;
+            font-style: italic;
+            font-size: 1.08rem;
+            line-height: 1.4;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        .pub-authors { font-size: 0.9rem; color: var(--muted); margin-bottom: 3px; }
+        .pub-authors strong { color: var(--text); font-weight: 600; }
+        .pub-venue { font-size: 0.88rem; color: var(--muted); }
+        .pub-venue .v { color: var(--accent); }
+        .pub-link { margin-top: 6px; font-size: 0.82rem; }
+        .pub-link a { font-weight: 500; }
+
+        .book {
+            background: color-mix(in srgb, var(--c-purple) 6%, var(--surface));
+            border-left: 4px solid var(--c-purple);
+        }
+
+        /* ---------- Badges ---------- */
+        .badge {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 1px 8px;
+            border-radius: 999px;
+            border: 1px solid currentColor;
+            line-height: 1.5;
+            vertical-align: middle;
+            margin-left: 6px;
+            white-space: nowrap;
+        }
+        .q1 { color: var(--c-green); }
+        .q2 { color: var(--c-sky); }
+        .idx { color: var(--c-indigo); }
+        .oa { color: var(--c-sky); }
+        .cited { color: var(--c-gold); }
+        .book-tag { color: var(--c-purple); }
+        .st-fc { color: var(--c-green); }
+        .st-rr { color: var(--c-amber); }
+        .st-wp { color: var(--c-slate); }
+
+        /* ---------- Status key ---------- */
+        .status-key {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 16px;
+        }
+        .status-key span { display: inline-flex; align-items: center; gap: 6px; }
+        .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+        .dot.g { background: var(--c-green); }
+        .dot.a { background: var(--c-amber); }
+        .dot.s { background: var(--c-slate); }
+
+        /* ---------- Working paper item ---------- */
+        .wp { border-left-width: 4px; }
+        .wp.fc { border-left-color: var(--c-green); }
+        .wp.rr { border-left-color: var(--c-amber); }
+        .wp.wip, .wp.work { border-left-color: var(--c-slate); }
+        .wp .collab { display: block; font-size: 0.84rem; color: var(--muted); margin-top: 3px; }
+
+        .contact-block { font-size: 0.95rem; line-height: 1.8; }
+        .contact-block .nm { font-weight: 600; font-family: 'Newsreader', serif; font-size: 1.1rem; }
+
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--line);
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 860px) {
+            .layout { grid-template-columns: 1fr; }
+            .sidebar {
+                position: static;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--line);
+                flex-direction: column;
+            }
+            .side-nav { flex-direction: row; flex-wrap: wrap; gap: 4px 16px; }
+            .side-nav a { margin-left: 0; padding-left: 0; border-left: none; border-bottom: 2px solid transparent; }
+            .side-nav a.active { border-left: none; border-bottom-color: var(--accent); }
+            .theme-toggle { margin-top: 8px; }
+            main { padding: 40px 28px 60px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <img class="photo" src="profile-photo.jpg" alt="Alev Atak">
+            <div>
+                <div class="name">Alev Atak</div>
+            </div>
+            <p class="role">Associate Professor of Economics</p>
+            <p class="affil">
+                Middle East Technical University (METU)<br>
+                Associate Director, Institute of Applied Mathematics<br>
+                Head, Financial Mathematics Graduate Programme
+            </p>
+
+            <nav class="side-nav">
+                <a href="#about">About</a>
+                <a href="#research">Research</a>
+                <a href="#publications">Publications</a>
+                <a href="#working-papers">Working Papers</a>
+                <a href="#beyond">Beyond</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="side-links">
+                <a href="https://scholar.google.com/citations?user=o9fnrFsAAAAJ&hl=en" target="_blank">Google Scholar</a>
+                <a href="https://orcid.org/0000-0002-2319-9193" target="_blank">ORCID</a>
+                <a href="https://avesis.metu.edu.tr/alevatak" target="_blank">METU Profile</a>
+            </div>
+
+            <div class="side-contact">
+                <a href="mailto:alevatak@metu.edu.tr">alevatak@metu.edu.tr</a>
+            </div>
+
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle colour theme">Theme</button>
+        </aside>
+
+        <main>
+            <section id="about" class="about">
+                <div class="eyebrow">Financial Econometrics · Machine Learning · NLP</div>
+                <p>I am an Associate Professor of Economics at Middle East Technical University (METU), where I also serve as Associate Director of the Institute of Applied Mathematics (IAM) and head its Financial Mathematics graduate programme.</p>
+                <p>After completing my Ph.D. at Queen Mary, University of London, I held faculty positions in the UK before returning to Türkiye in 2020 as the Principal Investigator of a TÜBİTAK 2232 Outstanding Researcher programme.</p>
+                <p>My research is in empirical finance and financial econometrics. I study how information reaches financial markets and moves through them, using measures built with machine learning: investor attention, from Wikipedia page views and SEC EDGAR retrieval logs; sentiment in corporate disclosures, from transformer-based language models; and the propagation of shocks across markets, modelled with jump detection and Hawkes processes. A thread running through the work is that these measures are estimates rather than direct observations, so I pair building them with an econometric account of what they can and cannot support.</p>            </section>
+
+            <section id="research">
+                <h2 class="sec">Research</h2>
+                <div class="core-label">Financial econometrics × machine learning</div>
+                <div class="pillar-grid">
+                    <div class="pillar">
+                        <h4>Investor Attention</h4>
+                        <p>How much investors look, where, and how attention moves prices.</p>
+                        <div class="chips"><span class="chip">Wikipedia page views</span><span class="chip">SEC EDGAR retrieval</span><span class="chip">Attention indices</span><span class="chip">Price discovery</span></div>
+                    </div>
+                    <div class="pillar">
+                        <h4>Sentiment &amp; Communication</h4>
+                        <p>What corporate, central-bank, and policy texts convey, read at scale.</p>
+                        <div class="chips"><span class="chip">Transformer NLP</span><span class="chip">Corporate &amp; ESG disclosures</span><span class="chip">Central-bank communication</span><span class="chip">EU energy policy</span></div>
+                    </div>
+                    <div class="pillar">
+                        <h4>Shock Propagation</h4>
+                        <p>How shocks cluster in time and spread across markets.</p>
+                        <div class="chips"><span class="chip">Jump detection</span><span class="chip">Hawkes processes</span><span class="chip">Connectedness</span><span class="chip">Jump networks</span></div>
+                    </div>
+                </div>
+                <p class="research-foot">Each measure is built with machine learning and assessed as a generated regressor, its uncertainty carried into the inference.</p>
+            </section>
+
+            <section id="publications">
+                <h2 class="sec">Publications</h2>
+
+                <div class="group-label">Book</div>
+                <article class="pub book">
+                    <div class="pub-title">Econometric Analysis of Cryptocurrency Volatility: A Heterogeneous Autoregressive Approach</div>
+                    <div class="pub-authors"><strong>Atak, A.</strong></div>
+                    <div class="pub-venue">Gazi Kitabevi, Ankara, 2024 <span class="badge book-tag">Book</span></div>
+                </article>
+
+                <div class="group-label">Journal Articles</div>
+
+                <article class="pub">
+                    <div class="pub-title">Mostly between filers: Auditing aggregate EDGAR retrieval volume</div>
+                    <div class="pub-authors"><strong>Atak, A.</strong></div>
+                    <div class="pub-venue"><span class="v">Finance Research Letters</span>, December 2026 <span class="badge q1">Q1</span><span class="badge idx">SSCI</span></div>
+                    <div class="pub-link"><a href="https://www.sciencedirect.com/science/article/pii/S1544612326015709">Article ↗</a></div>
+                </article>
+
+                <article class="pub">
+                    <div class="pub-title">Attention-amplified sentiment and jump risk in Bitcoin and Ethereum markets: A text-augmented Hawkes framework</div>
+                    <div class="pub-authors"><strong>Atak, A.</strong>, Franses, P.H.</div>
+                    <div class="pub-venue"><span class="v">International Review of Financial Analysis</span>, November 2026 <span class="badge q1">Q1</span><span class="badge idx">SSCI</span><span class="badge oa">Open Access</span></div>
+                    <div class="pub-link"><a href="https://www.sciencedirect.com/science/article/pii/S1057521926003583">Article ↗</a></div>
+                </article>
+
+                <article class="pub">
+                    <div class="pub-title">Volatility regime probabilities and the horizon profile of tail risk</div>
+                    <div class="pub-authors"><strong>Atak, A.</strong></div>
+                    <div class="pub-venue"><span class="v">Finance Research Letters</span>, 108, 110425, October 2026 <span class="badge q1">Q1</span><span class="badge idx">SSCI</span></div>
+                    <div class="pub-link"><a href="https://doi.org/10.1016/j.frl.2026.110425">DOI ↗</a></div>
+                </article>
+
+                <article class="pub">
+                    <div class="pub-title">Specification tests for time-varying coefficient panel data models</div>
+                    <div class="pub-authors"><strong>Atak, A.</strong>, Tao, T.Y., Zhan, Y., Zhou, Q.</div>
+                    <div class="pub-venue"><span class="v">Econometric Theory</span>, 41(1), 123-170, 2025<span class="badge q1">Q1</span><span class="badge idx">SCI-Expanded</span></div>
+                    <div class="pub-link"><a href="https://doi.org/10.1017/S026646662300018X">DOI ↗</a></div>
+                </article>
+
+                <article class="pub">
+                    <div class="pub-title">Beyond polarity: How ESG sentiment influences idiosyncratic volatility in the Turkish stock market</div>
+                    <div class="pub-authors"><strong>Atak, A.</strong></div>
+                    <div class="pub-venue"><span class="v">Borsa Istanbul Review</span>, 24(1), 10-21, 2024 <span class="badge q1">Q1</span><span class="badge idx">SSCI</span></div>
+                    <div class="pub-link"><a href="https://doi.org/10.1016/j.bir.2024.11.003">DOI ↗</a></div>
+                </article>
+
+                <article class="pub">
+                    <div class="pub-title">Exploring the sentiment in Borsa Istanbul with deep learning</div>
+                    <div class="pub-authors"><strong>Atak, A.</strong></div>
+                    <div class="pub-venue"><span class="v">Borsa Istanbul Review</span>, 23(2), 84-95, 2023 <span class="badge q1">Q1</span><span class="badge idx">SSCI</span></div>
+                    <div class="pub-link"><a href="https://doi.org/10.1016/j.bir.2023.12.010">DOI ↗</a></div>
+                </article>
+
+                <article class="pub">
+                    <div class="pub-title">Functional coefficient quantile regression model with time-varying loadings</div>
+                    <div class="pub-authors"><strong>Atak, A.</strong>, Montes-Rojas, G., Olmo, J.</div>
+                    <div class="pub-venue"><span class="v">Journal of Applied Economics</span>, 26(1), 2167151, 2023 <span class="badge q2">Q2</span><span class="badge idx">SSCI</span></div>
+                    <div class="pub-link"><a href="https://www.tandfonline.com/doi/full/10.1080/15140326.2023.2167151">DOI ↗</a></div>
+                </article>
+
+                <article class="pub">
+                    <div class="pub-title">A factor approach to realized volatility forecasting in the presence of finite jumps and cross-sectional correlation in pricing errors</div>
+                    <div class="pub-authors"><strong>Atak, A.</strong>, Kapetanios, G.</div>
+                    <div class="pub-venue"><span class="v">Economics Letters</span>, 120(2), 224-228, 2013 <span class="badge q2">Q2</span><span class="badge idx">SSCI</span></div>
+                    <div class="pub-link"><a href="https://doi.org/10.1016/j.econlet.2013.03.051">DOI ↗</a></div>
+                </article>
+
+                <article class="pub">
+                    <div class="pub-title">A semiparametric panel model for unbalanced data with application to climate change in the United Kingdom</div>
+                    <div class="pub-authors"><strong>Atak, A.</strong>, Linton, O., Xiao, Z.</div>
+                    <div class="pub-venue"><span class="v">Journal of Econometrics</span>, 164(1), 92-115, 2011 <span class="badge q1">Q1</span><span class="badge idx">SCI-Expanded</span><span class="badge cited">★ Highly Cited</span></div>
+                    <div class="pub-link"><a href="https://doi.org/10.1016/j.jeconom.2011.02.008">DOI ↗</a></div>
+                </article>
+
+                <div class="group-label">Policy &amp; Other Publications</div>
+                <article class="pub">
+                    <div class="pub-title">The Future of Computer Trading on Financial Markets</div>
+                    <div class="pub-authors"><strong>Atak, A.</strong>, Linton, O.</div>
+                    <div class="pub-venue">UK Government Office for Science Foresight Project, Driver Review Document, 2012</div>
+                </article>
+            </section>
+
+            <section id="working-papers">
+                <h2 class="sec">Working Papers</h2>
+
+                <div class="status-key">
+                    <span><span class="dot g"></span> Forthcoming / Accepted</span>
+                    <span><span class="dot a"></span> R&amp;R / Under Review</span>
+                    <span><span class="dot s"></span> Working Paper / In Progress</span>
+                </div>
+
+                <article class="pub wp fc">
+                    <div class="pub-title">Attention Predicts, Tone Reflects: Mixed-Frequency Evidence on Volatility Drivers in Borsa Istanbul</div>
+                    <div class="pub-authors"><strong>Atak, A.</strong></div>
+                    <div class="pub-venue"><span class="badge st-fc">Forthcoming</span> <span class="v">Financial Innovation</span> <span class="badge q1">Q1</span></div>
+                </article>
+
+                <article class="pub wp work">
+                    <div class="pub-title">Collective Information Demand and the Amplification of Financial Uncertainty</div>
+                    <div class="pub-authors"><strong>Atak, A.</strong>, Linton, O.</div>
+                    <div class="pub-venue"><span class="badge st-wp">Working Paper</span><span class="collab">With Oliver Linton, University of Cambridge</span></div>
+                </article>
+
+                <article class="pub wp rr">
+                    <div class="pub-title">Words into Watts: EU Policy Urgency, Gas Dependence, and Renewable Energy Deployment</div>
+                    <div class="pub-authors"><strong>Atak, A.</strong>, Stengos, T., Deniz, P.</div>
+                    <div class="pub-venue"><span class="badge st-rr">R&amp;R</span><span class="collab">With Thanasis Stengos, University of Guelph, and Pınar Deniz, Marmara University</span></div>
+                </article>
+
+                <article class="pub wp work">
+                    <div class="pub-title">The Risk in the Index: Measuring Institutional Stance from Clustered Official Communication</div>
+                    <div class="pub-authors"><strong>Atak, A.</strong></div>
+                    <div class="pub-venue"><span class="badge st-wp">Working Paper</span></div>
+                </article>
+
+                <article class="pub wp work">
+                    <div class="pub-title">Mind the Stance Gap: State-Dependent Filtering in the Federal Reserve Communications</div>
+                    <div class="pub-authors"><strong>Atak, A.</strong>, Kısacıkoğlu, B.</div>
+                    <div class="pub-venue"><span class="badge st-wp">Working Paper</span><span class="collab">With Burçin Kısacıkoğlu, Bilkent University</span></div>
+                </article>
+
+                <article class="pub wp wip">
+                    <div class="pub-title">Sentiment-Modulated Time-Varying Parameter VAR with Stochastic Volatility: A State-Space Framework for Sentiment-Conditional Energy-Market Transmission</div>
+                    <div class="pub-authors"><strong>Atak, A.</strong>, Alexeev, V.</div>
+                    <div class="pub-venue"><span class="badge st-wp">Work in Progress</span><span class="collab">With Vitali Alexeev, University of Technology Sydney</span></div>
+                </article>
+
+                <p style="margin-top: 24px; font-size: 0.9rem; color: var(--muted);">
+                    For a complete list of publications and citation information, see my
+                    <a href="https://scholar.google.com/citations?user=o9fnrFsAAAAJ&hl=en">Google Scholar profile</a>.
+                </p>
+            </section>
+
+            <section id="beyond">
+                <h2 class="sec">Beyond Research</h2>
+                <p style="max-width:64ch;color:var(--text);">
+                    Away from work, I am drawn to the Japanese aesthetics of <em>wabi-sabi</em> and <em>kintsugi</em>: the quiet beauty of imperfection, and of things mended rather than discarded. I collect art, take photographs, read widely in psychology, and keep moving with tennis, padel, and cycling.
+                </p>
+            </section>
+
+            <section id="contact">
+                <h2 class="sec">Contact</h2>
+                <div class="contact-block">
+                    Email: <a href="mailto:alevatak@metu.edu.tr">alevatak@metu.edu.tr</a>
+                </div>
+            </section>
+
+            <footer>
+                &copy; 2026 Alev Atak · Last updated December 2026
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        // Theme toggle with graceful persistence
+        (function () {
+            var root = document.documentElement;
+            var btn = document.getElementById('themeToggle');
+            var stored = null;
+            try { stored = localStorage.getItem('theme'); } catch (e) {}
+            if (stored === 'dark' || stored === 'light') root.setAttribute('data-theme', stored);
+            if (btn) {
+                btn.addEventListener('click', function () {
+                    var cur = root.getAttribute('data-theme');
+                    if (!cur) {
+                        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                        cur = prefersDark ? 'dark' : 'light';
+                    }
+                    var next = cur === 'dark' ? 'light' : 'dark';
+                    root.setAttribute('data-theme', next);
+                    try { localStorage.setItem('theme', next); } catch (e) {}
+                });
+            }
+        })();
+
+        // Active section highlight in the sidebar nav
+        (function () {
+            var links = Array.prototype.slice.call(document.querySelectorAll('.side-nav a'));
+            var map = {};
+            links.forEach(function (l) { map[l.getAttribute('href').slice(1)] = l; });
+            if (!('IntersectionObserver' in window)) return;
+            var obs = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) {
+                        links.forEach(function (l) { l.classList.remove('active'); });
+                        if (map[e.target.id]) map[e.target.id].classList.add('active');
+                    }
+                });
+            }, { rootMargin: '-20% 0px -70% 0px' });
+            document.querySelectorAll('main section[id]').forEach(function (s) { obs.observe(s); });
+        })();
+    </script>
+</body>
+</html>
